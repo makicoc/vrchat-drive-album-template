@@ -11,7 +11,7 @@ Google Driveの公開フォルダから写真を取得し、VRChatが標準設�
 5. `drive_folder_url` の文字列だけをGoogle Driveの共有URLへ置き換え、**Commit changes** を押します。
 6. **Settings** → **Pages** → Sourceで **GitHub Actions** を選びます。
 7. **Actions** → **写真を同期して公開** → **Run workflow** を押します。
-8. 完了後、`https://GitHubユーザー名.github.io/リポジトリ名` をUnityの「公開アルバムURL」へ貼ります。「画像枚数」を予定枚数以上にして、**URLをまとめて設定**を押します。
+8. 完了後、`https://GitHubユーザー名.github.io/リポジトリ名` をUnityの「公開アルバムURL」へ貼ります。「画像枚数」を予定枚数以上にして、**設定完了**を押します。
 
 ## 写真を変更したとき
 
