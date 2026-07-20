@@ -17,6 +17,7 @@ IMAGES = SITE / "images"
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; VRChatDriveAlbum/1.0)"}
 SUPPORTED = {".jpg", ".jpeg", ".png", ".webp"}
+PLACEHOLDER_TEXT = "ここにGoogle Driveの共有フォルダURLを貼り付けてください"
 
 
 def fetch(url: str) -> bytes:
@@ -59,7 +60,12 @@ def convert_image(source: bytes, destination: Path):
 def main():
     owner, repo = os.environ.get("GITHUB_REPOSITORY", "YOUR_NAME/YOUR_REPO").split("/", 1)
     base_url = f"https://{owner}.github.io/{repo}"
-    files = list_public_folder(CONFIG["drive_folder_url"])
+    drive_folder_url = str(CONFIG.get("drive_folder_url", "")).strip()
+    if not drive_folder_url or drive_folder_url == PLACEHOLDER_TEXT:
+        print("Google Drive共有フォルダURLが未設定のため、同期をスキップしました。")
+        print("config.json の drive_folder_url に共有フォルダURLを設定すると同期されます。")
+        return
+    files = list_public_folder(drive_folder_url)
     if IMAGES.exists():
         shutil.rmtree(IMAGES)
     IMAGES.mkdir(parents=True, exist_ok=True)
