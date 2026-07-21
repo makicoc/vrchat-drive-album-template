@@ -20,6 +20,13 @@ SUPPORTED = {".jpg", ".jpeg", ".png", ".webp"}
 PLACEHOLDER_TEXT = "ここにGoogle Driveの共有フォルダURLを貼り付けてください"
 
 
+def set_action_output(name: str, value: str):
+    output_path = os.environ.get("GITHUB_OUTPUT")
+    if output_path:
+        with open(output_path, "a", encoding="utf-8") as output:
+            output.write(f"{name}={value}\n")
+
+
 def fetch(url: str) -> bytes:
     request = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(request, timeout=90) as response:
@@ -62,9 +69,11 @@ def main():
     base_url = f"https://{owner}.github.io/{repo}"
     drive_folder_url = str(CONFIG.get("drive_folder_url", "")).strip()
     if not drive_folder_url or drive_folder_url == PLACEHOLDER_TEXT:
+        set_action_output("skipped", "true")
         print("Google Drive共有フォルダURLが未設定のため、同期をスキップしました。")
         print("config.json の drive_folder_url に共有フォルダURLを設定すると同期されます。")
         return
+    set_action_output("skipped", "false")
     files = list_public_folder(drive_folder_url)
     if IMAGES.exists():
         shutil.rmtree(IMAGES)
