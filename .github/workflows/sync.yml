@@ -1,5 +1,7 @@
 name: 写真を同期して公開
 
+# MAKIDrivePhotoAlbum v1.0.1
+
 on:
   workflow_dispatch:
   schedule:
